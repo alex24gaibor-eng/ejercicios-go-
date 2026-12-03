@@ -28,3 +28,15 @@ func calc(nums []int, op string, ch chan int) {
 	}
 }
 
+func main() {
+	nums := []int{4, 7, 2, 9, 6}
+	ch := make(chan int)
+
+	go calc(nums, "max", ch)
+	go calc(nums, "prod", ch)
+	go calc(nums, "pares", ch)
+
+	fmt.Println("Máximo:", <-ch)
+	fmt.Println("Producto:", <-ch)
+	fmt.Println("Pares:", <-ch)
+}
